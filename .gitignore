@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+jobs/*
+!jobs/.gitkeep
+logs/*
+!logs/.gitkeep
+recipients/*
+!recipients/sample.xlsx
+templates/*.preview.html
+.venv/
+.streamlit/secrets.toml
