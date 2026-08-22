@@ -1,0 +1,66 @@
+subject: {{ first_name | default('Hey', true) }}, who answers {{ ((website | default('', true) | replace('https://', '') | replace('http://', '') | replace('www.', '')).rstrip('/')) or email.split('@')[1] }}'s phone at 2:13am?
+preheader: Spoiler: a voicemail. And that lead is already on a competitor's website.
+---
+{% set company = (company_name_for_emails | default(company_name, true) | replace('®', '') | replace('™', '') | trim) or 'your team' %}
+{% set domain = ((website | default('', true) | replace('https://', '') | replace('http://', '') | replace('www.', '')).rstrip('/')) or email.split('@')[1] %}
+{% set first = first_name | default('there', true) %}
+{% set sender = sender_name | default('Alex', true) %}
+{% set sender_co = sender_company | default('TechyHut Solutions', true) %}
+{% set book = booking_url | default('', true) %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who answers at 2:13am?</title>
+  <style>
+    body { margin:0; background:#ffffff; font-family: Arial, Helvetica, sans-serif; color:#1f2933; font-size:15px; line-height:1.6; }
+    .wrap { max-width:560px; margin:0 auto; padding:24px 16px; }
+    .clock { font-family: 'Courier New', Courier, monospace; background:#111827; color:#f9fafb; padding:14px 16px; border-radius:6px; font-size:14px; line-height:1.7; }
+    .muted { color:#6b7280; font-size:12px; margin-top:28px; border-top:1px solid #e5e7eb; padding-top:12px; }
+    a { color:#2563eb; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p>Hi {{ first }},</p>
+
+    <p>Quick thought experiment. Here's a normal night at {{ company }}:</p>
+
+    <div class="clock">
+      02:13 &nbsp;A buyer finds {{ domain }} and calls.<br>
+      02:13 &nbsp;Voicemail.<br>
+      02:14 &nbsp;They open the next tab. A competitor's chat answers.<br>
+      09:30 &nbsp;Your team listens to the voicemail.<br>
+      09:31 &nbsp;Too late.
+    </div>
+
+    <p>It doesn't only happen at 2am. It happens at lunch, during demos, on Friday at 6pm,
+       and every time two calls come in at once.</p>
+
+    <p>We built an <strong>AI voice agent</strong> that picks up instead, and it doesn't sound like a phone tree:</p>
+    <ul>
+      <li><strong>Answers every call, 24/7</strong>, in a natural voice, in the caller's language.</li>
+      <li><strong>Knows {{ company }} inside out.</strong> It's trained on {{ domain }}, your docs, pricing and FAQs, so customer questions get real answers.</li>
+      <li><strong>Qualifies the lead</strong> on budget, timeline and fit, using your own criteria.</li>
+      <li><strong>Books the meeting</strong> straight into your calendar while the caller is still on the line.</li>
+      <li><strong>Follows up and reminds</strong>: it calls back the maybes and tells your team who to chase today.</li>
+    </ul>
+
+    <p>Here's the part people like most: <strong>reply "call me"</strong> and I'll have it phone you,
+       already trained on {{ domain }}. You'll hear it pitch {{ company }} to you.
+       {% if book %}Or <a href="{{ book }}">grab 15 minutes here</a>.{% endif %}</p>
+
+    <p>Cheers,<br>
+       {{ sender }}<br>
+       {{ sender_co }}</p>
+
+    <p>P.S. If someone at {{ company }} already answers every call within 3 rings, 24/7, tell me.
+       I'd honestly like to hire them.</p>
+
+    <p class="muted">You're getting this because you lead {{ company }} and this seemed relevant.
+       Not interested? Reply "unsubscribe" and you won't hear from us again.
+       {% if sender_address is defined and sender_address %}<br>{{ sender_co }}, {{ sender_address }}{% endif %}</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+subject: {{ (company_name_for_emails | default(company_name, true) | replace('®', '') | replace('™', '') | trim) or 'Your company' }}'s new sales rep starts Monday. It isn't human.
+preheader: Works 24/7, knows every page of your site, never forgets a follow-up.
+---
+{% set company = (company_name_for_emails | default(company_name, true) | replace('®', '') | replace('™', '') | trim) or 'your team' %}
+{% set domain = ((website | default('', true) | replace('https://', '') | replace('http://', '') | replace('www.', '')).rstrip('/')) or email.split('@')[1] %}
+{% set first = first_name | default('there', true) %}
+{% set sender = sender_name | default('Alex', true) %}
+{% set sender_co = sender_company | default('TechyHut Solutions', true) %}
+{% set book = booking_url | default('', true) %}
+{% set ind = industry | default('', true) %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your new rep</title>
+  <style>
+    body { margin:0; background:#ffffff; font-family: Arial, Helvetica, sans-serif; color:#1f2933; font-size:15px; line-height:1.6; }
+    .wrap { max-width:560px; margin:0 auto; padding:24px 16px; }
+    .offer { border:1px solid #e5e7eb; border-left:4px solid #2563eb; border-radius:6px; padding:16px 18px; background:#f9fafb; }
+    .offer table { border-collapse:collapse; width:100%; font-size:14px; }
+    .offer td { padding:6px 0; vertical-align:top; }
+    .offer td.k { width:110px; color:#6b7280; font-weight:bold; text-transform:uppercase; font-size:11px; letter-spacing:.04em; padding-top:8px; }
+    .muted { color:#6b7280; font-size:12px; margin-top:28px; border-top:1px solid #e5e7eb; padding-top:12px; }
+    a { color:#2563eb; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p>Hi {{ first }},</p>
+
+    <p>I wrote up an offer letter for {{ company }}'s next hire. Have a look:</p>
+
+    <div class="offer">
+      <table role="presentation">
+        <tr><td class="k">Role: </td><td>Inbound &amp; follow-up voice rep, {{ company }}</td></tr>
+        <tr><td class="k">Hours: </td><td>24 &times; 7 &times; 365. Takes unlimited calls at the same time.</td></tr>
+        <tr><td class="k">Knows: </td><td>Every page of {{ domain }}, plus your docs, pricing, FAQs and past answers</td></tr>
+        <tr><td class="k">Does: </td><td>Qualifies leads &middot; answers customer questions &middot; books meetings on your calendar &middot; follows up &middot; reminds your team who to chase</td></tr>
+        <tr><td class="k">Never: </td><td>Sleeps, forgets a callback, goes off-script, or quits after 9 months</td></tr>
+        <tr><td class="k">Salary: </td><td>Less than your team's coffee budget</td></tr>
+        <tr><td class="k">Start date: </td><td>This Monday, if you want it</td></tr>
+      </table>
+    </div>
+
+    <p>It's an <strong>AI voice agent</strong>, and it sounds like a sharp, friendly person on your team.
+       It answers in your brand's tone and works from <em>your</em> data, so every caller gets a personal
+       conversation instead of "press 1 for sales".{% if ind %} Buyers in {{ ind }} ask detailed questions, and it answers them from your own material, not a script.{% endif %}</p>
+
+    <p>Want to interview it? <strong>Reply "interview"</strong> and I'll send you a phone number to call. It'll
+       already know {{ company }}.{% if book %} Or <a href="{{ book }}">book a 15-minute walkthrough</a>.{% endif %}</p>
+
+    <p>Best,<br>
+       {{ sender }}<br>
+       {{ sender_co }}</p>
+
+    <p>P.S. No resume, no notice period, no onboarding week. Setup takes days, not months.</p>
+
+    <p class="muted">You're getting this because you lead {{ company }} and this seemed relevant.
+       Not interested? Reply "unsubscribe" and you won't hear from us again.
+       {% if sender_address is defined and sender_address %}<br>{{ sender_co }}, {{ sender_address }}{% endif %}</p>
+  </div>
+</body>
+</html>
